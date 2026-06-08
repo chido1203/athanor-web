@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Información de Alérgenos — Athanor Obrador Artesano</title>
+  <meta name="robots" content="index, follow"/>
+  <meta name="description" content="Información completa sobre los 14 alérgenos de declaración obligatoria en los productos de Athanor Obrador Artesano, Zaragoza."/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <meta name="theme-color" content="#8B1A1A"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --red:    #8B1A1A;
+      --ink:    #0D0606;
+      --muted:  #6B5E5E;
+      --cream:  #FAFAF8;
+      --white:  #FFFFFF;
+      --border: rgba(139,26,26,.1);
+    }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    .nav {
+      background: #1C0404;
+      padding: 18px 0;
+      position: sticky; top: 0; z-index: 100;
+      border-bottom: 2px solid var(--red);
+    }
+    .nav__inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 28px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav__logo { display: flex; align-items: center; }
+    .nav__logo img { height: 44px; width: auto; filter: brightness(0) invert(1); opacity: .85; }
+    .nav__back {
+      font-size: .74rem; font-weight: 500; letter-spacing: .1em;
+      text-transform: uppercase; color: rgba(255,255,255,.45);
+      text-decoration: none; display: flex; align-items: center; gap: 6px;
+      transition: color .25s;
+    }
+    .nav__back:hover { color: rgba(255,255,255,.8); }
+    .nav__back::before { content: '←'; }
+
+    /* CONTENT */
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 72px 28px 96px; }
+
+    .page-tag {
+      font-size: .68rem; font-weight: 500; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--red);
+      display: block; margin-bottom: 16px;
+    }
+    .page-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 400; line-height: 1.15;
+      color: var(--ink); margin-bottom: 8px;
+    }
+    .page-title em { font-style: italic; color: var(--red); }
+    .page-meta {
+      font-size: .78rem; color: var(--muted);
+      margin-bottom: 40px; padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* AVISO */
+    .aviso {
+      background: rgba(139,26,26,.06);
+      border: 1px solid rgba(139,26,26,.15);
+      border-left: 4px solid var(--red);
+      border-radius: 4px; padding: 20px 24px;
+      margin-bottom: 48px;
+    }
+    .aviso p { font-size: .85rem; color: var(--muted); line-height: 1.7; }
+    .aviso strong { color: var(--ink); }
+
+    /* LEYENDA */
+    .leyenda {
+      display: flex; gap: 24px; flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .leyenda-item {
+      display: flex; align-items: center; gap: 8px;
+      font-size: .8rem; color: var(--muted);
+    }
+    .badge { display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; border-radius: 50%;
+      font-size: .75rem; font-weight: 700; flex-shrink: 0;
+    }
+    .badge--yes  { background: rgba(139,26,26,.12); color: var(--red); }
+    .badge--no   { background: rgba(107,94,94,.1);  color: var(--muted); }
+    .badge--tr   { background: rgba(200,148,26,.12); color: #8B6010; }
+
+    /* TABLA GENERAL */
+    .tabla-wrap { overflow-x: auto; margin-bottom: 64px; }
+    table {
+      width: 100%; border-collapse: collapse;
+      font-size: .82rem; min-width: 700px;
+    }
+    thead th {
+      background: #1C0404; color: rgba(255,255,255,.8);
+      padding: 14px 16px; text-align: center;
+      font-weight: 500; font-size: .74rem;
+      letter-spacing: .08em; text-transform: uppercase;
+      border-right: 1px solid rgba(255,255,255,.08);
+      white-space: nowrap;
+    }
+    thead th:first-child { text-align: left; min-width: 180px; }
+    thead th:last-child { border-right: none; }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background .2s; }
+    tbody tr:hover { background: rgba(139,26,26,.03); }
+    tbody td {
+      padding: 13px 16px; text-align: center;
+      border-right: 1px solid var(--border); vertical-align: middle;
+    }
+    tbody td:first-child {
+      text-align: left; font-weight: 500; color: var(--ink);
+      font-size: .88rem; border-right: 2px solid var(--border);
+    }
+    tbody td:last-child { border-right: none; }
+    .category-row td {
+      background: rgba(139,26,26,.06);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1rem; font-weight: 500; color: var(--red);
+      padding: 10px 16px; text-align: left;
+    }
+
+    /* NOTAS */
+    .notas { margin-top: 48px; }
+    .notas h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.3rem; font-weight: 500;
+      color: var(--ink); margin-bottom: 16px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .notas p { font-size: .85rem; color: var(--muted); line-height: 1.8; margin-bottom: 12px; }
+    .notas ul { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 12px 0 20px; }
+    .notas ul li { font-size: .85rem; color: var(--muted); display: flex; gap: 8px; }
+    .notas ul li::before { content: '—'; color: var(--red); flex-shrink: 0; }
+    .notas a { color: var(--red); }
+    .notas a:hover { text-decoration: underline; }
+
+    /* FOOTER */
+    .footer-simple {
+      background: #1C0404; padding: 28px;
+      text-align: center; border-top: 2px solid var(--red);
+    }
+    .footer-simple p { font-size: .74rem; color: rgba(255,255,255,.25); }
+    .footer-simple a { color: rgba(192,57,43,.6); }
+    .footer-simple a:hover { color: #C0392B; }
+
+    @media (max-width: 600px) {
+      .leyenda { gap: 14px; }
+      .wrap { padding: 48px 16px 72px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo"><img src="logo-transparent.png" alt="Athanor"/></a>
+      <a href="index.html" class="nav__back">Volver a la web</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <span class="page-tag">Información legal</span>
+    <h1 class="page-title">Información de <em>Alérgenos</em></h1>
+    <p class="page-meta">Actualizado: junio 2026 · Reglamento (UE) 1169/2011 sobre información alimentaria</p>
+
+    <div class="aviso">
+      <p>
+        <strong>Aviso importante:</strong> Nuestro obrador manipula los 14 alérgenos de declaración obligatoria en diferentes elaboraciones. Aunque aplicamos medidas de limpieza y separación, <strong>no podemos garantizar la ausencia total de trazas</strong> de ningún alérgeno en ningún producto. Si tienes una alergia o intolerancia grave, consúltanos antes de hacer tu pedido: <a href="tel:+34624307532" style="color:var(--red)">624 307 532</a> o <a href="https://wa.me/34624307532" style="color:var(--red)">WhatsApp</a>.
+      </p>
+    </div>
+
+    <!-- Leyenda -->
+    <div class="leyenda">
+      <div class="leyenda-item"><span class="badge badge--yes">✓</span> Contiene</div>
+      <div class="leyenda-item"><span class="badge badge--tr">Tr</span> Puede contener trazas</div>
+      <div class="leyenda-item"><span class="badge badge--no">—</span> No contiene</div>
+    </div>
+
+    <!-- Tabla de alérgenos -->
+    <div class="tabla-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Gluten</th>
+            <th>Crustáceos</th>
+            <th>Huevos</th>
+            <th>Pescado</th>
+            <th>Cacahuetes</th>
+            <th>Soja</th>
+            <th>Lácteos</th>
+            <th>Fr. cáscara</th>
+            <th>Apio</th>
+            <th>Mostaza</th>
+            <th>Sésamo</th>
+            <th>SO₂</th>
+            <th>Altramuces</th>
+            <th>Moluscos</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <!-- PANES -->
+          <tr class="category-row"><td colspan="15">🍞 Panes</td></tr>
+          <tr>
+            <td>Pan de masa madre</td>
+            <td><span class="badge badge--yes">✓</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+          </tr>
+          <tr>
+            <td>Pan de espelta</td>
+            <td><span class="badge badge--yes">✓</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+          </tr>
+          <tr>
+            <td>Barra rústica</td>
+            <td><span class="badge badge--yes">✓</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+          </tr>
+
+          <!-- BOLLERÍA -->
+          <tr class="category-row"><td colspan="15">🥐 Bollería</td></tr>
+          <tr>
+            <td>Croissant de mantequilla</td>
+            <td><span class="badge badge--yes">✓</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--yes">✓</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--yes">✓</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+          </tr>
+          <tr>
+            <td>Ensaimada artesana</td>
+            <td><span class="badge badge--yes">✓</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--yes">✓</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--yes">✓</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+          </tr>
+          <tr>
+            <td>Magdalenas de aceite</td>
+            <td><span class="badge badge--yes">✓</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--yes">✓</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+          </tr>
+
+          <!-- PASTELERÍA -->
+          <tr class="category-row"><td colspan="15">🎂 Pastelería</td></tr>
+          <tr>
+            <td>Hojaldre relleno</td>
+            <td><span class="badge badge--yes">✓</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--yes">✓</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--yes">✓</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+          </tr>
+          <tr>
+            <td>Bizcocho de temporada</td>
+            <td><span class="badge badge--yes">✓</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--yes">✓</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--yes">✓</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+          </tr>
+          <tr>
+            <td>Tartas de encargo</td>
+            <td><span class="badge badge--yes">✓</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--yes">✓</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--yes">✓</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+          </tr>
+
+          <!-- ESPECIALES NAVIDAD -->
+          <tr class="category-row"><td colspan="15">🎄 Especiales Navidad</td></tr>
+          <tr>
+            <td>Turrón artesano</td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--yes">✓</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--yes">✓</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+          </tr>
+          <tr>
+            <td>Roscón de Reyes</td>
+            <td><span class="badge badge--yes">✓</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--yes">✓</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--yes">✓</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+            <td><span class="badge badge--tr">Tr</span></td>
+            <td><span class="badge badge--no">—</span></td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Notas -->
+    <div class="notas">
+      <h3>Notas importantes</h3>
+      <p>Esta tabla es orientativa y está basada en las recetas habituales de Athanor. Los ingredientes pueden variar según la temporada, el producto del día o encargos especiales.</p>
+      <ul>
+        <li>Todos los productos se elaboran en un obrador donde se manipulan los 14 alérgenos de declaración obligatoria. Existe riesgo de contaminación cruzada.</li>
+        <li>Las tartas de encargo pueden contener alérgenos adicionales según el diseño y relleno elegido. Consúltanos al hacer el pedido.</li>
+        <li>Los turrones de temporada pueden variar en composición según la variedad (duro, blando, de chocolate, de frutas). Consulta la variedad concreta.</li>
+        <li>Para alergias graves o anafilaxia, recomendamos no consumir nuestros productos sin consultar previamente con nuestro equipo.</li>
+      </ul>
+      <p>¿Tienes alguna alergia o intolerancia? <a href="https://wa.me/34624307532?text=Hola,%20tengo%20una%20alergia%20y%20quiero%20consultar%20sobre%20vuestros%20productos">Escríbenos por WhatsApp</a> y te informamos con detalle sobre cualquier producto.</p>
+    </div>
+
+  </main>
+
+  <footer class="footer-simple">
+    <p>© 2026 Athanor Obrador Artesano · Zaragoza &nbsp;|&nbsp; <a href="index.html">Volver a la web</a> &nbsp;|&nbsp; <a href="privacidad.html">Política de privacidad</a></p>
+  </footer>
+
+</body>
+</html>

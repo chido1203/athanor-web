@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Política de Privacidad — Athanor Obrador Artesano</title>
+  <meta name="robots" content="noindex, follow"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <meta name="theme-color" content="#8B1A1A"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --red:     #8B1A1A;
+      --ink:     #0D0606;
+      --muted:   #6B5E5E;
+      --cream:   #FAFAF8;
+      --border:  rgba(139,26,26,.1);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    .nav {
+      background: #1C0404;
+      padding: 18px 0;
+      position: sticky; top: 0; z-index: 100;
+      border-bottom: 2px solid var(--red);
+    }
+    .nav__inner {
+      max-width: 860px; margin: 0 auto; padding: 0 28px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav__logo { display: flex; align-items: center; }
+    .nav__logo img { height: 40px; filter: brightness(0) invert(1); opacity: .85; }
+    .nav__back {
+      font-size: .74rem; font-weight: 500;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: rgba(255,255,255,.45);
+      text-decoration: none; display: flex; align-items: center; gap: 6px;
+      transition: color .25s;
+    }
+    .nav__back:hover { color: rgba(255,255,255,.8); }
+    .nav__back::before { content: '←'; }
+
+    /* CONTENT */
+    .wrap {
+      max-width: 860px; margin: 0 auto;
+      padding: 72px 28px 96px;
+    }
+
+    .page-tag {
+      font-size: .68rem; font-weight: 500;
+      letter-spacing: .22em; text-transform: uppercase;
+      color: var(--red); display: block; margin-bottom: 16px;
+    }
+    .page-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 400; line-height: 1.15;
+      color: var(--ink); margin-bottom: 8px;
+    }
+    .page-title em { font-style: italic; color: var(--red); }
+    .page-date {
+      font-size: .78rem; color: var(--muted);
+      margin-bottom: 56px; padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section { margin-bottom: 48px; }
+    .section h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.4rem; font-weight: 500;
+      color: var(--ink); margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .section h2::before {
+      content: '';
+      display: block; width: 3px; height: 20px;
+      background: var(--red); border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .section p { font-size: .92rem; color: var(--muted); margin-bottom: 14px; }
+    .section p:last-child { margin-bottom: 0; }
+    .section ul {
+      list-style: none; margin: 12px 0 14px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .section ul li {
+      font-size: .9rem; color: var(--muted);
+      display: flex; gap: 10px;
+    }
+    .section ul li::before {
+      content: '—'; color: var(--red); flex-shrink: 0;
+    }
+    .section a { color: var(--red); }
+    .section a:hover { text-decoration: underline; }
+
+    .highlight-box {
+      background: rgba(139,26,26,.05);
+      border: 1px solid rgba(139,26,26,.12);
+      border-radius: 4px;
+      padding: 20px 24px;
+      margin: 20px 0;
+    }
+    .highlight-box p { font-size: .88rem; color: var(--muted); margin: 0; }
+    .highlight-box strong { color: var(--ink); }
+
+    /* FOOTER */
+    .footer-simple {
+      background: #1C0404;
+      padding: 28px;
+      text-align: center;
+      border-top: 2px solid var(--red);
+    }
+    .footer-simple p {
+      font-size: .74rem; color: rgba(255,255,255,.25);
+    }
+    .footer-simple a { color: rgba(192,57,43,.6); }
+    .footer-simple a:hover { color: #C0392B; }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <img src="logo-transparent.png" alt="Athanor"/>
+      </a>
+      <a href="index.html" class="nav__back">Volver a la web</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <span class="page-tag">Legal</span>
+    <h1 class="page-title">Política de <em>Privacidad</em></h1>
+    <p class="page-date">Última actualización: junio de 2026</p>
+
+    <!-- 1. Responsable -->
+    <div class="section">
+      <h2>1. Responsable del tratamiento</h2>
+      <p>En cumplimiento del Reglamento (UE) 2016/679 General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018 de Protección de Datos Personales (LOPDGDD), te informamos de que el responsable del tratamiento de tus datos personales es:</p>
+      <div class="highlight-box">
+        <p>
+          <strong>Razón social:</strong> Athanor Obrador Artesano<br/>
+          <strong>Actividad:</strong> Panadería y obrador artesano<br/>
+          <strong>Dirección:</strong> C. de las Delicias, 60, 50017 Zaragoza<br/>
+          <strong>Email de contacto:</strong> <a href="mailto:info@athanor.es">info@athanor.es</a><br/>
+          <strong>Web:</strong> <a href="https://athanor.es">athanor.es</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- 2. Datos recogidos -->
+    <div class="section">
+      <h2>2. Datos personales que recogemos</h2>
+      <p>A través del formulario de contacto de esta web recogemos únicamente los datos que tú nos facilitas voluntariamente:</p>
+      <ul>
+        <li>Nombre y apellidos</li>
+        <li>Dirección de correo electrónico</li>
+        <li>Número de teléfono (opcional)</li>
+        <li>El contenido del mensaje que nos envías</li>
+      </ul>
+      <p>No recogemos datos de navegación ni utilizamos cookies de rastreo o analíticas de terceros.</p>
+    </div>
+
+    <!-- 3. Finalidad -->
+    <div class="section">
+      <h2>3. Finalidad del tratamiento</h2>
+      <p>Los datos que nos facilitas se utilizan exclusivamente para:</p>
+      <ul>
+        <li>Responder a tu consulta o solicitud de información</li>
+        <li>Gestionar pedidos o encargos que nos hayas realizado</li>
+        <li>Enviarte información relacionada con tu solicitud</li>
+      </ul>
+      <p>No utilizamos tus datos para fines comerciales ni los cedemos a terceros.</p>
+    </div>
+
+    <!-- 4. Base legal -->
+    <div class="section">
+      <h2>4. Base legal del tratamiento</h2>
+      <p>El tratamiento de tus datos se basa en el <strong>consentimiento explícito</strong> que nos otorgas al enviar el formulario de contacto (artículo 6.1.a del RGPD), así como en el <strong>interés legítimo</strong> de atender tu consulta (artículo 6.1.f del RGPD).</p>
+    </div>
+
+    <!-- 5. Conservación -->
+    <div class="section">
+      <h2>5. Plazo de conservación</h2>
+      <p>Conservamos tus datos durante el tiempo estrictamente necesario para atender tu solicitud. Una vez resuelta, los datos se eliminan en un plazo máximo de <strong>12 meses</strong>, salvo que exista una relación comercial activa o una obligación legal que requiera su conservación por más tiempo.</p>
+    </div>
+
+    <!-- 6. Derechos -->
+    <div class="section">
+      <h2>6. Tus derechos</h2>
+      <p>Como interesado, tienes los siguientes derechos reconocidos por el RGPD, que puedes ejercer en cualquier momento:</p>
+      <ul>
+        <li><strong>Acceso:</strong> saber qué datos tuyos tratamos</li>
+        <li><strong>Rectificación:</strong> corregir datos inexactos o incompletos</li>
+        <li><strong>Supresión ("derecho al olvido"):</strong> solicitar que eliminemos tus datos</li>
+        <li><strong>Oposición:</strong> oponerte al tratamiento de tus datos</li>
+        <li><strong>Limitación:</strong> solicitar que limitemos el tratamiento</li>
+        <li><strong>Portabilidad:</strong> recibir tus datos en un formato estructurado</li>
+      </ul>
+      <p>Para ejercer cualquiera de estos derechos, contacta con nosotros en <a href="mailto:info@athanor.es">info@athanor.es</a>. Responderemos en un plazo máximo de 30 días.</p>
+      <p>También tienes derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (AEPD) en <a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>.</p>
+    </div>
+
+    <!-- 7. Cookies -->
+    <div class="section">
+      <h2>7. Política de cookies</h2>
+      <p>Esta web utiliza únicamente cookies técnicas y de preferencia propias, estrictamente necesarias para el funcionamiento del sitio. Concretamente:</p>
+      <ul>
+        <li><strong>athanor_cookies:</strong> guarda tu preferencia de aceptación o rechazo de cookies. Se almacena en tu navegador (localStorage) y no se envía a ningún servidor.</li>
+      </ul>
+      <p>No utilizamos cookies de analítica, publicidad ni de terceros. En el momento en que se incorporen, esta política será actualizada con antelación.</p>
+    </div>
+
+    <!-- 8. Seguridad -->
+    <div class="section">
+      <h2>8. Seguridad de los datos</h2>
+      <p>Aplicamos las medidas técnicas y organizativas adecuadas para proteger tus datos personales frente a accesos no autorizados, pérdida, destrucción o alteración accidental, conforme a lo exigido por el RGPD.</p>
+    </div>
+
+    <!-- 9. Cambios -->
+    <div class="section">
+      <h2>9. Cambios en esta política</h2>
+      <p>Podemos actualizar esta política de privacidad para adaptarla a cambios legislativos o en los servicios ofrecidos. Cualquier cambio relevante será publicado en esta página con la fecha de actualización.</p>
+      <p>Te recomendamos revisarla periódicamente.</p>
+    </div>
+
+  </main>
+
+  <footer class="footer-simple">
+    <p>© 2026 Athanor Obrador Artesano · Zaragoza &nbsp;|&nbsp; <a href="index.html">Volver a la web</a></p>
+  </footer>
+
+</body>
+</html>
